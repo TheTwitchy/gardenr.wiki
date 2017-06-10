@@ -19,21 +19,47 @@ Second, I'd also like to measure sunlight, as that's also an important part of k
 
 **Requirement: Shall measure whether the garden is receiving sunlight at each measurement interval.**
 
-Third, I'm a lazy person, so I don't want to have to manually collect this data, or honestly do anything strenuous (such as go outside). To this end, it needs to be able to self-measure and self-report sensor data. Related to this, I don't want wires running into my house, so it needs to be entirely wireless, and have a life of at least a couple months. To that end I have a few options for wireless reporting data, specificially WiFi, Bluetooth (both Classic and LE), and other RF protocols such as ZigBee. Because I like to work with popular mediums (generally better support, documentation, and examples), it's either Bluetooth or WiFi. I don't want to have to setup a Bluetooth "collector", and my WiFi reaches the garden, so WiFi it is.
-
+Third, I'm a lazy person, so I don't want to have to manually collect this data, or honestly do anything strenuous (such as go outside). To this end, it needs to be able to self-measure and self-report sensor data. Related to this, I don't want wires running into my house, so it needs to be entirely wireless (both power and data), and have a life of at least a couple months. To that end I have a few options for wireless reporting data, specificially WiFi, Bluetooth (both Classic and LE), and other RF protocols such as ZigBee. Because I like to work with popular mediums (generally better support, documentation, and examples), it's either Bluetooth or WiFi. I don't want to have to setup a Bluetooth "collector", and my WiFi reaches the garden, so WiFi it is.
 
 **Requirement: Shall utilize WiFi for reporting sensor data to the Internet.**
 **Requirement: Shall be capable of operating off a battery for at least 2 months at a time.**
+**Requirement: Shall be capable of operating outside for extended periods of time.**
 
 Fifth, I'd like a way to store and visualize the data so I can understand if I need to water something. The previous requirement dictates that I will have the entire Internet at my disposal, so I can use any a service that stores and generates graphs of data, meaning I don't need to make my own.
 
 **Requirement: Shall provide data in a manner capable of visualization.**
 
-Last, Because this is outside where people can walk off with it, and because I'm cheap, this needs to stay under $50.
+Last, because this is outside where people can walk off with it, and because I'm cheap, this needs to stay under $50.
 
 **Requirement: Budget is $50.**
 
 ## Parts Selection
+
+### Main Controller
+Possibly the most important (most expensive) part of this type of project is the device controller. This is the part the generally drives other, less smart parts (such as sensors and peripherals), and contains the majority (or the entirety) of the custom code. The types of controllers you can use vary wildly, all the way from traditional CPUs, to SoCs, to microcontrollers. For many people, an Arduino is a good place to start for this type of project. Raspberry Pis (or other low-cost single board computers) might be a good option if you need more power for a device. If you need much less power, then very small microcontrollers, like the ATTiny85 exist that can drive only a couple of things, but require very little power, and cost less than $3.
+
+For our purposes, we need a few things:
+  * Easy development environment
+    * While we could use a small microcontroller, programming these is generally a pain in the butt, as you need specialized hardware to flash the chip. The language used also factors into this, as well as the amount of documentation and examples available.
+  * Onboard Wifi or Wifi-capable
+    * Needs to be able to interface with an external WiFi peripheral, or have one included.
+  * Consumes low power, and capable of low-power mode
+    * WiFi is generally pretty power hungry, and if Wifi is always enabled, and the device is always running, on a normal set of batteries you can expect a lifetime measured in days. We need to be able to put the controller into a low power mode, as we don't need to run the sensors every second of every day.
+  * Capable of driving at least 2 sensors
+    * We need the controller to be able to handle at a minimum the soil moisture measurement and the sunlight measurement. This normally means we need at least 2 general purpose IO (GPIO) pins. More may be needed, depending on how these sensors are driven.
+
+From these requirements, and based on past experiences here were the candidates for the main controller:
+
+  * Raspberry Pi
+  * Arduino Uno
+  * Arduino Pro
+  * ESP8266
+  * ESP32
+  * ATTiny85 
+
+#### Raspberry Pi
+While it provides everything we need hardware-wise, this is probably too much as far as controllers go. We really don't need the amount of power provided here, and the cost (~$30 normally is fairly high). It does however have a great selection of enclosures, which could probably be weatherproofed fairly easily. Even so, too expensive, consumes too much power, and too powerful in general.
+
 
 ## Hardware Assembly
 
