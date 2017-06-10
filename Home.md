@@ -3,6 +3,8 @@ This wiki documents the entire engineering process, from conception, to parts se
 
 Also note that this tends to skip over a few _minor_ details such as building tests, integration, and mass production, as these are things not really suited for a one-off device.
 
+I reserve the right to be wrong on anything and everything shown below.
+
 ## Conception
 The idea for this project was born out of a need to keep some sort of watch over the herbs (not "herb") I was growing in my small garden (cilantro, mint, and onion). Long story short, I was overwatering them consistently, and needed a way to tell when they were sufficient watered. This is less straightforward than you might think, as the topsoil is generally bone dry, but the roots could be drowning. Sticking my finger in the dirt every day seemed too old school, so technology to the rescue.
 
@@ -48,9 +50,10 @@ For our purposes, we need a few things:
   * Capable of driving at least 2 sensors
     * We need the controller to be able to handle at a minimum the soil moisture measurement and the sunlight measurement. This normally means we need at least 2 general purpose IO (GPIO) pins. More may be needed, depending on how these sensors are driven.
 
-From these requirements, and based on past experiences here were the candidates for the main controller:
+From these requirements, and based on past experiences, here were the candidates for the main controller:
 
   * Raspberry Pi
+  * Intel Edison
   * Arduino Uno
   * Arduino Pro
   * ESP8266
@@ -73,6 +76,19 @@ While the [Pi](https://www.sparkfun.com/products/13825) provides everything we n
 
 **Verdict: Too expensive, consumes too much power, and too much in general.**
 
+#### Intel Edison
+I've never used this one, mostly because I'm cheap and tend to gravitate towards cheaper alternatives. The [Edison](https://www.sparkfun.com/products/13024) uses the Arduino software stack, and support WiFi out of the box. From what I can tell, GPIO may not be broken out in a solding iron-friendly manner, but this isn't a deal breaker on it's own. Power consumption with WiFi active is about 190 mA based on research.
+
+  * Cost: $50
+  * Pros
+    * Meets all hardware requirements out of the box
+    * Good software support 
+  * Cons
+    * Cost
+    * Consumes a lot of power
+
+**Verdict: Too expensive, too much power draw.** 
+
 #### Arduino Uno
 The [Uno](https://www.sparkfun.com/products/11021) has great software support, and a great track record of being easy to use. WiFi support is a matter of including a WiFi shield such as [this one](https://www.sparkfun.com/products/13287), and otherwise supports it out of the box. Unfortunatly I couldn't find power measurements for an Uno with a WiFi shield, but for a regular Uno, normal power consumption is about 50 mA, with an onboard sleep mode that gets it down to about 10 mA. Enclosures are plentiful, and the board plus the adaptor will be about $25.
  
@@ -82,12 +98,25 @@ The [Uno](https://www.sparkfun.com/products/11021) has great software support, a
     * Good software support (also very widely used in the maker community)
     * Great enclosure selection
   * Cons
-    * Needs external WiFi shield
     * Cost
 
 **Verdict: Not a bad choice, but power is a bit high even while sleeping, and it's a bit expensive for what it is.**
 
 #### Arduino Pro
+This [Arduino](https://www.sparkfun.com/products/11114) is built on the same software stack as the Uno, so support will be similar. The main differences are that it's way cheaper, and it's not compatible with Arduino shields (form factor-wise, I'm sure you could rig it to work somehow). There's no onboard WiFi, so we need to provide that through other means. Many people seem to hook it up to an [ESP8266](https://www.sparkfun.com/products/13678), a low cost WiFi module, and then interface with it over a serial line (basically two lines, one TX, one RX). GPIO pins are broken out, normal power draw (without WiFi) is around 20 mA, with a deep sleep mode that takes it down to 5 μA. Factoring in the ESP8266, with a power draw of about 120 mA while transmitting and 50 mA while receiving, we'll probably draw about 100 mA while in operation (give or take).
+
+  * Cost: $16 ($10 Pro Mini + $6 ESP8266)
+  * Pros
+    * Meets GPIO hardware requirements
+    * Good software support (also very widely used in the maker community)
+    * Relatively low power
+  * Cons
+    * Needs external WiFi module, specifically one that will interface over serial (this make integration much more difficult)
+    * Cost
+
+**Verdict: Not a bad choice, but power is a bit high even while sleeping, and it's a bit expensive for what it is.**
+
+
 
 #### ESP8266
 #### ESP32
