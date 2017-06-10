@@ -68,6 +68,7 @@ While the [Pi](https://www.sparkfun.com/products/13825) provides everything we n
     * Meets most hardware requirements out of the box
     * Good software support (very widely used in the maker community)
     * Great enclosure selection
+    * Can program itself (or rather, you program it without needing external hardware)
   * Cons
     * Cost
     * Consumes a lot of power
@@ -97,13 +98,14 @@ The [Uno](https://www.sparkfun.com/products/11021) has great software support, a
     * Meets all hardware requirements out of the box
     * Good software support (also very widely used in the maker community)
     * Great enclosure selection
+    * Programmable over USB
   * Cons
     * Cost
 
 **Verdict: Not a bad choice, but power is a bit high even while sleeping, and it's a bit expensive for what it is.**
 
 #### Arduino Pro
-This [Arduino](https://www.sparkfun.com/products/11114) is built on the same software stack as the Uno, so support will be similar. The main differences are that it's way cheaper, and it's not compatible with Arduino shields (form factor-wise, I'm sure you could rig it to work somehow). There's no onboard WiFi, so we need to provide that through other means. Many people seem to hook it up to an [ESP8266](https://www.sparkfun.com/products/13678), a low cost WiFi module, and then interface with it over a serial line (basically two lines, one TX, one RX). GPIO pins are broken out, normal power draw (without WiFi) is around 20 mA, with a deep sleep mode that takes it down to 5 μA. Factoring in the ESP8266, with a power draw of about 120 mA while transmitting and 50 mA while receiving, we'll probably draw about 100 mA while in operation (give or take).
+This [Arduino](https://www.sparkfun.com/products/11114) is built on the same software stack as the Uno, so support will be similar. The main differences are that it's way cheaper, and it's not compatible with Arduino shields (form factor-wise, I'm sure you could rig it to work somehow). There's no onboard WiFi, so we need to provide that through other means. Many people seem to hook it up to an [ESP8266](https://www.sparkfun.com/products/13678), a low cost WiFi module, and then interface with it over a serial line (basically two lines, one TX, one RX). GPIO pins are broken out, normal power draw (without WiFi) is around 20 mA, with a deep sleep mode that takes it down to 5 μA. Factoring in the ESP8266, with a power draw of about 120 mA while transmitting and 50 mA while receiving, we'll probably draw about 100 mA while in operation (give or take). Also, it lacks a programming interface, so either an external USB hookup or special hardware will be needed to easily interface with it.
 
   * Cost: $16 ($10 Pro Mini + $6 ESP8266)
   * Pros
@@ -112,15 +114,58 @@ This [Arduino](https://www.sparkfun.com/products/11114) is built on the same sof
     * Relatively low power
   * Cons
     * Needs external WiFi module, specifically one that will interface over serial (this make integration much more difficult)
+    * Needs an external programming interface
     * Cost
 
-**Verdict: Not a bad choice, but power is a bit high even while sleeping, and it's a bit expensive for what it is.**
-
-
+**Verdict: Not a bad choice, but integrating the WiFi module will be a chore.**
 
 #### ESP8266
+So while the [ESP8266](https://www.sparkfun.com/products/13678) is built to provide WiFi to other controllers, on its own it is also capable of being programmed and used as a controller. Normally, the GPIO breakouts aren't as friendly as an Arduino (nonstandard spacing and not breadboard friendly), but some creative people have gotten this chip to run the Arduino software stack successfully. Power draw is about 100 mA, and it supports a deep sleep mode as well. It's also worth mentioning that there are a few version of this available, depending on what you need. There is the [straight up, no frills version](https://www.sparkfun.com/products/13678) that is generally used to connecting to other boards. Because this version doesn't have it's GPIO pins broken out, and because in order to program this chip you need special hardware, there are several [development](https://www.adafruit.com/product/2471) [boards](https://www.sparkfun.com/products/13231) available that make development much easier and more straightforward. They obviously come at a higher cost, but are normally well worth the price.
+
+  * Cost: $15 for a development board
+  * Pros
+    * Meets GPIO hardware requirements (barely, only provides 2)
+    * Low power
+    * Fairly low cost
+    * With a development board, is programmable over USB.
+  * Cons
+    * Okay software support (it can use Arduino software, but will require slightly more work than a normal Arduino)
+
+**Verdict: Not a bad choice, especially if using a development board rather than the normal module.**
+
 #### ESP32
-#### ATTiny85 
+The [ESP32](https://www.sparkfun.com/products/13907) is an upgraded version of the ESP8266. Basically everything from the ESP8266 applies here, except it costs more, has slightly better support from the manufacturer, and includes some cool features like Bluetooth out of the box.
+
+  * Cost: $20 for a development board
+  * Pros
+    * Meets GPIO hardware requirements 
+    * Low power
+    * Fairly low cost
+  * Cons
+    * Okay software support (it can use Arduino software, but will require slightly more work than a normal Arduino)
+
+**Verdict: Not a bad choice, especially if using a development board rather than the normal module.**
+
+#### ATTiny85
+The [ATTiny85] is my go-to tiny microcontroller for when I need something just _slightly_ more complicated than a dumb circuit (i.e. no controller). Low power, low cost, some GPIO pins. However, I have no idea if this has WiFi support, or even if it has the power to drive a WiFi module like the ESP8266. Also, has no programming interface on it's own, although there are be [development boards](https://www.adafruit.com/product/1500) like the ESP modules above.
+
+  * Cost: $6 for a development board
+  * Pros
+    * Low power
+    * Low cost
+  * Cons
+    * No out of the box Arduino software support (I think)
+    * Probably aren't enough pins to drive both the sensors and the WiFi module
+    * No WiFi out of the box, will need to be integrated
+ 
+**Verdict:Probably not a good choice, probably not be powerful enough, would need to integrate WiFi**
+
+#### Main Controller Selection
+Based on the info above, and based on my comfort levels, I've decide to use an ESP8266 development board. In general, I don't like doing complicated integration, so if something didn't have out-of-the-box support for Wifi, it's out. The Uno was a good choice, but ultimately the cost took it out of the running. The ESP32 was a good contender, but the increased cost and the extra features I won't need took this out of the running as well.
+
+**Main Controller: [ESP8266 Development Board](https://www.sparkfun.com/products/13231)**
+  * Note: While there are several development board to choose from, I picked the Sparkfun Thing because it broke out USB, provided a breadboard-friendly layout, and (mainly) because I was already ordering everything else from Sparkfun. The other versions (such as the [Adafruit](https://www.adafruit.com/product/2471) one) can provide many of the same things, and are likely equally easy to use.
+
 
 ## Hardware Assembly
 
@@ -128,4 +173,4 @@ This [Arduino](https://www.sparkfun.com/products/11114) is built on the same sof
 
 ## Deployment
 
-## Maintenence
+## Maintenance
