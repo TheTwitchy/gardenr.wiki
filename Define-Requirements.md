@@ -25,4 +25,4 @@ Last, because this is outside where people can walk off with it, and because I'm
 **Requirement: Budget is $50.**
 
 [[Prev: Conception|conception]]
-[[Next: Parts Selection|parts_selection]]
+[[Next: Parts Selection|parts-selection]]
