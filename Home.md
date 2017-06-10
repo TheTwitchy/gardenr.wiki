@@ -58,8 +58,40 @@ From these requirements, and based on past experiences here were the candidates 
   * ATTiny85 
 
 #### Raspberry Pi
-While it provides everything we need hardware-wise, this is probably too much as far as controllers go. We really don't need the amount of power provided here, and the cost (~$30 normally is fairly high). It does however have a great selection of enclosures, which could probably be weatherproofed fairly easily. Even so, too expensive, consumes too much power, and too powerful in general.
+While the [Pi](https://www.sparkfun.com/products/13825) provides everything we need hardware-wise (no onboard WiFi, but simply a matter of getting a [USB WiFi adaptor](https://www.sparkfun.com/products/13677)), this is probably too much as far as controllers go. We really don't need the amount of power provided here, and the cost ($30 SBC + $10 WiFi) is fairly high. Based on my research (I googled it), this consumes about 240 mA while WiFi is active, which is fairly high. It does however have a great selection of enclosures, which could probably be weatherproofed fairly easily. 
 
+  * Cost: $40 ($30 SBC + $10 Adapter)
+  * Pros
+    * Meets most hardware requirements out of the box
+    * Good software support (very widely used in the maker community)
+    * Great enclosure selection
+  * Cons
+    * Cost
+    * Consumes a lot of power
+    * Needs external WiFi adapter
+    * Very complicated software stack (i.e. the entire Linux kernel)
+
+**Verdict: Too expensive, consumes too much power, and too much in general.**
+
+#### Arduino Uno
+The [Uno](https://www.sparkfun.com/products/11021) has great software support, and a great track record of being easy to use. WiFi support is a matter of including a WiFi shield such as [this one](https://www.sparkfun.com/products/13287), and otherwise supports it out of the box. Unfortunatly I couldn't find power measurements for an Uno with a WiFi shield, but for a regular Uno, normal power consumption is about 50 mA, with an onboard sleep mode that gets it down to about 10 mA. Enclosures are plentiful, and the board plus the adaptor will be about $25.
+ 
+  * Cost: $25 ($18 Uno + $7 Shield)
+  * Pros
+    * Meets all hardware requirements out of the box
+    * Good software support (also very widely used in the maker community)
+    * Great enclosure selection
+  * Cons
+    * Needs external WiFi shield
+    * Cost
+
+**Verdict: Not a bad choice, but power is a bit high even while sleeping, and it's a bit expensive for what it is.**
+
+#### Arduino Pro
+
+#### ESP8266
+#### ESP32
+#### ATTiny85 
 
 ## Hardware Assembly
 
