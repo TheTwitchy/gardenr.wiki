@@ -5,6 +5,14 @@ Also note that this tends to skip over a few _minor_ details such as building te
 
 I reserve the right to be wrong on anything and everything shown below.
 
+0. [[conception|Conception]]: Realizing the need for a solution
+0. [[define_requirements|Define Requirements]]: Laying out exact project goals and requirements 
+0. [[part_selection|Parts Selection]]: Finding hardware and software to meet defined requirements
+0. [[hardware_development|Hardware Development]]: Building a test device
+0. [[software_development|Software Development]]: Developing the device firmware and backend
+0. [[assembly_and_integration|Assembly and Integration]]: Finalizing hardware designs for deployment
+0. [[maintenance|Maintenance]]: Ongoing changes and fixes
+
 ## Conception
 The idea for this project was born out of a need to keep some sort of watch over the herbs (not "herb") I was growing in my small garden (cilantro, mint, and onion). Long story short, I was overwatering them consistently, and needed a way to tell when they were sufficient watered. This is less straightforward than you might think, as the topsoil is generally bone dry, but the roots could be drowning. Sticking my finger in the dirt every day seemed too old school, so technology to the rescue.
 
