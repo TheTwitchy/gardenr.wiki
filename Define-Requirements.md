@@ -1,4 +1,3 @@
-## Define Requirements 
 Now that we have the high-level general goal in mind (keep dirt properly moist), we need to define exactly what the device needs to accomplish, and how it operates. I'm a former engineer, so I'm going to define my requirements.
 
 First, I need to be able to measure the amount of water in soil (obviously). Exact measurements probably aren't needed, as according to most herb documentation, it just needs to be "moist". I assume this means not bone dry.
