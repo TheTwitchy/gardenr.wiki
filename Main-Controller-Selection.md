@@ -126,3 +126,4 @@ Based on the info above, and based on my comfort levels, I've decide to use an E
 **Main Controller: [ESP8266 Development Board](https://www.sparkfun.com/products/13231) ($15)**
   * Note: While there are several ESP8266 development board to choose from, I picked the Sparkfun Thing because it broke out USB, provided a breadboard-friendly layout, and (mainly) because I was already ordering everything else from Sparkfun. The other versions (such as the [Adafruit](https://www.adafruit.com/product/2471) one) can provide many of the same things, and are likely equally easy to use.
 
+[[Back to Parts Selection|parts-selection]]
