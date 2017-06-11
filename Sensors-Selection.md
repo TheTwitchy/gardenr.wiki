@@ -11,9 +11,11 @@ A search of Sparkfun turns up a single [soil moisture sensor](https://www.sparkf
 
 INSERT FRITZING DIAGRAM
 
-Based on the documentation for this part however (no datasheet, but given the simplicity of the part that's not surprising), the manufacturer recommends not driving the sensor 24/7, and instead powering it only when taking a reading. This is fairly easy to implement, and should only require a transistor to act as a "virtual switch" that turns power to the sensor on and off. We'll want a P channel transistor, which means that when the transistor is pulled LOW, the flow of current is cut off, and when the transistor is HIGH, current flows normally. This will allow us to save power while we keep the main controller in deep sleep mode. Therefore, the circuit we'll actually want to implement looks like this:
+Based on the documentation for this part however (no datasheet, but given the simplicity of the part that's not surprising), the manufacturer recommends not driving the sensor 24/7, and instead powering it only when taking a reading. This is fairly easy to implement, and should only require a transistor to act as a "virtual switch" that turns power to the sensor on and off. We'll want a P-channel transistor, which means that when the transistor is pulled LOW, the flow of current is cut off, and when the transistor is HIGH, current flows normally (an N-channel transistor is the opposite). This will allow us to save power while we keep the main controller in deep sleep mode. Therefore, the circuit we'll actually want to implement looks like this:
 
 INSERT DIAGRAM
+
+Worth noting here is that I'll probably use a MOSFET here rather than a normal transistor, as I already have exactly some in my box of parts, but a regular transistor is probably just fine. Basically, a MOSFET is normally used to drive high voltage loads from a low voltage source (like a microcontroller), so using one here at only 3.3V is probably overkill. You can read more about transistors and MOSFETS [here](https://learn.sparkfun.com/tutorials/transistors).
 
 ## Sunlight Sensor
 A similar search for photoresistors turns up a [small photocell](https://www.sparkfun.com/products/9088) that does basically the same thing as the moisture sensor, except for light.
