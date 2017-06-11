@@ -6,6 +6,6 @@ Given that the requirements are fairly straightforward, the architecture for the
 
 Given this architecture, we begin looking for the following parts:
   * [[Main Controller|main-controller-selection]]
-  * [[Power Supply|power-supply-selection]]
   * [[Sensors|sensors-selection]]
+  * [[Power Supply|power-supply-selection]]
   * [[Data Storage and Visualization|data-storage-visualization-selection]]
