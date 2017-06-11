@@ -2,7 +2,7 @@ The next step is to start looking at what hardware and software we'll need to me
 
 Given that the requirements are fairly straightforward, the architecture for the system doesn't need to be complicated. In theory, we're looking to design something that meets the following general system design:
 
-![High Level System Architecture](https://i.imgur.com/vyx9eR6.png)
+![High Level System Architecture](https://i.imgur.com/hWVwV7M.png)
 
 Given this architecture, we begin looking for the following parts:
   * [[Main Controller|main-controller-selection]]
