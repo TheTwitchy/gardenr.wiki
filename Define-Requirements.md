@@ -13,8 +13,10 @@ Second, I'd also like to measure sunlight, as that's also an important part of k
 Third, I'm a lazy person, so I don't want to have to manually collect this data, or honestly do anything strenuous (such as go outside). To this end, it needs to be able to self-measure and self-report sensor data. Related to this, I don't want wires running into my house, so it needs to be entirely wireless (both power and data), and have a life of at least a couple months. To that end I have a few options for wireless reporting data, specificially WiFi, Bluetooth (both Classic and LE), and other RF protocols such as ZigBee. Because I like to work with popular mediums (generally better support, documentation, and examples), it's either Bluetooth or WiFi. I don't want to have to setup a Bluetooth "collector", and my WiFi reaches the garden, so WiFi it is.
 
 **Requirement: Shall utilize WiFi for reporting sensor data to the Internet.**
+
 **Requirement: Shall be capable of operating off a battery for at least 2 months at a time.**
-**Requirement: Shall be capable of operating outside for extended periods of time.**
+
+**Requirement: Shall be capable of operating outside for extended periods of time for weatherproofing purposes.**
 
 Fifth, I'd like a way to store and visualize the data so I can understand if I need to water something. The previous requirement dictates that I will have the entire Internet at my disposal, so I can use any a service that stores and generates graphs of data, meaning I don't need to make my own.
 
